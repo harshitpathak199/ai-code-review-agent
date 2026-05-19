@@ -1,16 +1,23 @@
 import json
 import os
+import streamlit as st
 from groq import Groq
 from dotenv import load_dotenv
 
 load_dotenv()
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+# Support local .env + Streamlit Cloud secrets
+api_key = os.getenv("GROQ_API_KEY")
+
+if not api_key:
+    api_key = st.secrets["GROQ_API_KEY"]
+
+client = Groq(api_key=api_key)
 
 
 def clean_json_response(text):
     """
-    Remove markdown wrappers if AI returns ```json blocks.
+    Remove markdown wrappers if AI returns JSON inside markdown blocks.
     """
     text = text.strip()
 
@@ -41,12 +48,12 @@ You are a senior Python code reviewer.
 Analyze ONLY the provided Python code.
 
 Strict rules:
-- Only report issues actually visible in the code.
-- Do NOT hallucinate vulnerabilities.
-- Be conservative with security findings.
-- Focus on bugs, bad practices, performance issues, and maintainability.
-- Return ONLY valid JSON.
-- No explanation outside JSON.
+- Only report issues actually visible in the code
+- Do NOT hallucinate vulnerabilities
+- Be conservative with security findings
+- Focus on bugs, bad practices, performance issues, and maintainability
+- Return ONLY valid JSON
+- No explanation outside JSON
 
 Return format:
 [
