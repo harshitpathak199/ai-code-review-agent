@@ -192,3 +192,13 @@ Freelance Developer | AI Enthusiast
 📄 License
 
 This project is built for educational and internship evaluation purposes.
+
+
+## Dashboard Preview
+
+![Dashboard Preview](assets/dashboard.png)
+
+
+
+## Live Demo
+https://ai-code-review-agent-apkdtkuwsfrksyhy6jqjuv.streamlit.app/

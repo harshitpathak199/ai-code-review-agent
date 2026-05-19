@@ -1,4 +1,5 @@
 import os
+import shutil
 import streamlit as st
 from core.clone_repo import clone_repository
 from core.parser import get_python_files
@@ -25,6 +26,8 @@ if st.button("Analyze Repository"):
         st.warning("Please enter a GitHub repository URL.")
         st.stop()
 
+    path = None  # initialize for cleanup safety
+
     with st.spinner("Cloning repository and analyzing code..."):
 
         try:
@@ -38,7 +41,6 @@ if st.button("Analyze Repository"):
             total_issues = 0
             high_severity = 0
             verify_count = 0
-
             all_results = []
 
             for file_path in python_files:
@@ -125,3 +127,7 @@ Suggestion: {item.get('suggestion')}
 
         except Exception as e:
             st.error(f"Application Error: {e}")
+
+        finally:
+            if path and os.path.exists(path):
+                shutil.rmtree(path, ignore_errors=True)
